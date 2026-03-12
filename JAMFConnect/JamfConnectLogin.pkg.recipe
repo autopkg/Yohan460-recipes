@@ -8,8 +8,6 @@
 	<string>com.github.yohan460-recipes.pkg.JamfConnectLogin</string>
 	<key>Input</key>
 	<dict>
-		<key>APP_FILENAME</key>
-		<string>Jamf Connect Login</string>
 		<key>NAME</key>
 		<string>JamfConnectLogin</string>
 	</dict>
@@ -20,78 +18,39 @@
 	<key>Process</key>
 	<array>
 		<dict>
+			<key>Processor</key>
+			<string>CodeSignatureVerifier</string>
 			<key>Arguments</key>
 			<dict>
+				<key>input_path</key>
+				<string>%pathname%/JamfConnectLogin.pkg</string>
 				<key>expected_authority_names</key>
 				<array>
 					<string>Developer ID Installer: JAMF Software (483DWKW443)</string>
 					<string>Developer ID Certification Authority</string>
 					<string>Apple Root CA</string>
 				</array>
-				<key>input_path</key>
-				<string>%pathname%/* Login/*.pkg</string>
 			</dict>
-			<key>Processor</key>
-			<string>CodeSignatureVerifier</string>
 		</dict>
 		<dict>
+			<key>Processor</key>
+			<string>AppDmgVersioner</string>
 			<key>Arguments</key>
 			<dict>
-				<key>destination_path</key>
-				<string>%RECIPE_CACHE_DIR%/unpack</string>
-				<key>flat_pkg_path</key>
-				<string>%pathname%/* Login/*.pkg</string>
-				<key>purge_destination</key>
-				<true/>
+				<key>dmg_path</key>
+				<string>%pathname%</string>
 			</dict>
-			<key>Processor</key>
-			<string>FlatPkgUnpacker</string>
 		</dict>
 		<dict>
-			<key>Arguments</key>
-			<dict>
-				<key>destination_path</key>
-				<string>%RECIPE_CACHE_DIR%/unpack/Payload</string>
-				<key>overwrite</key>
-				<true/>
-				<key>source_path</key>
-				<string>%RECIPE_CACHE_DIR%/unpack/*.pkg/Payload</string>
-			</dict>
-			<key>Processor</key>
-			<string>Copier</string>
-		</dict>
-		<dict>
-			<key>Arguments</key>
-			<dict>
-				<key>destination_path</key>
-				<string>%RECIPE_CACHE_DIR%/payload</string>
-				<key>pkg_payload_path</key>
-				<string>%RECIPE_CACHE_DIR%/unpack/Payload</string>
-				<key>purge_destination</key>
-				<true/>
-			</dict>
-			<key>Processor</key>
-			<string>PkgPayloadUnpacker</string>
-		</dict>
-		<dict>
-			<key>Arguments</key>
-			<dict>
-				<key>info_path</key>
-				<string>%RECIPE_CACHE_DIR%/payload/Library/Security/SecurityAgentPlugins/JamfConnectLogin.bundle/Contents/Info.plist</string>
-			</dict>
-			<key>Processor</key>
-			<string>PlistReader</string>
-		</dict>
-		<dict>
-			<key>Arguments</key>
-			<dict>
-				<key>pkg_path</key>
-				<string>%RECIPE_CACHE_DIR%/%NAME%-%version%.pkg</string>
-				<key>source_pkg</key>
-				<string>%pathname%/* Login/*.pkg</string>
-			</dict>
 			<key>Processor</key>
 			<string>PkgCopier</string>
+			<key>Arguments</key>
+			<dict>
+				<key>source_pkg</key>
+				<string>%pathname%/JamfConnectLogin.pkg</string>
+				<key>pkg_path</key>
+				<string>%RECIPE_CACHE_DIR%/%NAME%-%version%.pkg</string>
+			</dict>
 		</dict>
 	</array>
 </dict>
